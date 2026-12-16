@@ -1,10 +1,8 @@
-Menatwork 1.11.2 — Compras simples
+Menatwork 1.12.0 — Contador de ordens
 
-- Um único cadastro manual: foto, itens com nome e valor, data, loja e categoria.
-- Lojas e categorias personalizadas salvas para reutilizar nas próximas compras.
-- Total automático de cada compra, soma dos valores salvos e quantidade de itens.
-- Cards com itens, loja, data, categoria e botão Ver foto para abrir o original.
-- Busca, filtros, edição, remoção e restauração. Compras removidas não entram nos totais.
-- Interface sem OCR, prompt ou JSON. Compras anteriores e anexos preservados.
+- Nova aba Orders / Ordens, com botões grandes para Pequena, Média e Grande.
+- Um toque registra uma ordem, atualiza a contagem por tamanho e o total do dia.
+- Desfazer a última ordem para corrigir um toque por engano.
+- Contagens salvas no celular, com histórico por dia. Um novo dia começa em zero sem apagar os anteriores.
 
 Instale por cima da versão atual, sem desinstalar.

@@ -105,6 +105,7 @@
     window.ClientsUI.render(state);window.WorksitesUI.render(state);window.JournalUI.render(state);window.SkillsUI.render(state);
     if(window.InvoiceUI)window.InvoiceUI.render(state);
     if(window.ReceiptsUI)window.ReceiptsUI.render(state);
+    if(window.OrdersUI)window.OrdersUI.render(state);
     if(window.AppUpdateUI)window.AppUpdateUI.render(state.update);
   }
   $('editCosts').onclick=()=>{editorOpen=!editorOpen;$('costEditor').classList.toggle('hidden',!editorOpen);if(editorOpen){$('manualHours').disabled=state.session.config?.payRule==='marken';$('manualClient').value=state.session.client||'';$('manualWorkType').value=state.session.workType||'';$('manualWorksite').value=state.session.worksite||'';$('manualKm').value=String(Math.round((state.session.km||0)*1000)/1000).replace('.',',');$('manualExtras').value=String(state.session.extras||0).replace('.',',');$('manualHours').value=String(Math.round((state.trackedWorkedMs??state.totals.workedMs)/3600000*10000)/10000).replace('.',',');}};

@@ -27,6 +27,7 @@ public class MainActivity extends Activity {
     private Store store;
     private InvoiceStore invoices;
     private ReceiptStore receipts;
+    private OrderCounter orderCounter;
     private ReceiptMedia receiptMedia;
     private ClientRegistry clients;
     private AppUpdater updater;
@@ -37,6 +38,7 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         store = new Store(this);
         invoices = new InvoiceStore(this);
+        orderCounter=new OrderCounter(this);
         receipts=new ReceiptStore(this);receiptMedia=new ReceiptMedia(this,receipts);
         clients = new ClientRegistry(this,store,invoices);
         updater = AppUpdater.get(this);
@@ -170,6 +172,7 @@ public class MainActivity extends Activity {
             Store.put(j, "invoiceDraft", invoices.draft());
             Store.put(j, "invoices", invoices.annotatedRecords());
             try{Store.put(j,"receipts",receipts.summaries());Store.put(j,"receiptDraft",receipts.draft());Store.put(j,"receiptChoices",receipts.choices());}catch(Exception e){Store.put(j,"receiptStorageError",e.getMessage());}
+            try{Store.put(j,"orderCounter",orderCounter.snapshot());}catch(Exception e){Store.put(j,"orderCounterError",e.getMessage());}
             Store.put(j, "nextInvoiceNumber", invoices.nextNumber());
             Store.put(j, "invoiceToday", InvoiceStore.today().toString());
             Store.put(j, "invoiceAddresses", invoices.seed.optJSONArray("addresses"));
@@ -183,7 +186,9 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 try {
                     JSONObject p = new JSONObject(payload);
-                    if("importReceipt".equals(action)){
+                    if("addOrder".equals(action)||"undoOrder".equals(action)){
+                        JSONObject counter=orderCounter.change(p.optString("size"),"undoOrder".equals(action));web.evaluateJavascript("window.orderCounterUpdated && window.orderCounterUpdated("+counter.toString()+")",null);
+                    }else if("importReceipt".equals(action)){
                         Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);intent.setType("*/*");intent.addCategory(Intent.CATEGORY_OPENABLE);intent.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"image/*","application/pdf"});startActivityForResult(intent,41);
                     }else if("saveReceiptDraft".equals(action)){receipts.saveDraft(p);
                     }else if("saveReceipt".equals(action)){receipts.save(p);callback("receiptSaved");message("Recibo salvo.");
@@ -318,6 +323,7 @@ public class MainActivity extends Activity {
                     }
                 } catch (Exception e) {
                     if("saveClient".equals(action)){String error=tr(e.getMessage());message(error);web.evaluateJavascript("window.clientError && window.clientError("+JSONObject.quote(error)+")",null);}
+                    else if("addOrder".equals(action)||"undoOrder".equals(action)){web.evaluateJavascript("window.orderCounterError && window.orderCounterError("+JSONObject.quote(tr(e.getMessage()==null?"Não foi possível salvar a ordem. Tente novamente.":e.getMessage()))+")",null);}
                     else if(action.toLowerCase(java.util.Locale.ROOT).contains("receipt")){message(e.getMessage()==null?"Não foi possível salvar o recibo.":e.getMessage());web.evaluateJavascript("window.receiptError && window.receiptError("+JSONObject.quote(tr(e.getMessage()==null?"Não foi possível salvar o recibo.":e.getMessage()))+")",null);}
                     else invoiceError(e);
                 }

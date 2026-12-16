@@ -30,6 +30,7 @@ jobs:
           JSON_TEST_JAR="$RUNNER_TEMP/json.jar" scripts/test-marken-store.sh
           JSON_TEST_JAR="$RUNNER_TEMP/json.jar" scripts/test-paired-invoices.sh
           JSON_TEST_JAR="$RUNNER_TEMP/json.jar" scripts/test-receipts.sh
+          JSON_TEST_JAR="$RUNNER_TEMP/json.jar" scripts/test-orders.sh
       - name: Test app interface and Marken invoice
         env:
           PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/menatwork-browsers
